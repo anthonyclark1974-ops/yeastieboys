@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Yeastie Boys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, playful, '80s hip-hop record sleeve — but the recipe reads clean.
+   IDEA: the loaf is a 12" record; the recipe is the mixtape J-card and tracklist.
+   PICTURE: a spinning vinyl whose label is a scored sourdough boule.
+   COLOUR and TYPE: cream paper, record black, taxi yellow, stamp red; Anton + Space Mono + marker.
+   LAYOUT: hero sleeve, J-card ingredients with loaf scaler, two-sided tracklist, liner notes. */
+:root{color-scheme:light;--bg:#f6eedf;--ink:#141414;--y:#ffd60a;--r:#e63946;--mute:#5a554c;--card:#fbf5ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Mono",ui-monospace,monospace;overflow-x:clip;
+  background-image:radial-gradient(#00000012 1px,transparent 1px);background-size:14px 14px}
+h1,h2,h3,.disp{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;margin:0;line-height:1.02}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.ticker{background:var(--ink);color:var(--y);font-weight:700;font-size:13px;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+.ticker b{color:var(--r)}
+.tag{display:inline-block;background:var(--r);color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(-1.5deg)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.title{font-size:clamp(64px,11vw,150px);text-shadow:5px 5px 0 var(--y);margin:18px 0 22px;text-transform:uppercase}
+.box{background:var(--y);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:16px 20px;font-weight:700;max-width:560px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin:24px 0}
+button,.btn{font:inherit;cursor:pointer;min-height:48px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:var(--card);color:var(--ink);padding:10px 18px;font-family:Anton,sans-serif;font-size:20px;text-decoration:none;display:inline-flex;align-items:center;transition:transform .1s,box-shadow .1s}
+button:active,.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.btn.dark{background:var(--ink);color:var(--y)}
+.meter{border:3px solid var(--ink);background:var(--card);padding:14px 18px;box-shadow:6px 6px 0 var(--ink);max-width:560px}
+.meter .row{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:14px}
+.meter .pct{font-family:Anton,sans-serif;font-size:30px;color:var(--r)}
+.bar{height:22px;border:3px solid var(--ink);background:#ddd3c2;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:var(--y);border-right:3px solid var(--ink);transition:width .5s}
+.quip{font-size:14px;font-style:italic}.quip b{background:var(--ink);color:#fff;font-style:normal;font-size:11px;padding:2px 6px;margin-right:8px}
+.stage{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.stage svg{width:100%;height:100%}
+.spin{transform-origin:50% 50%;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.sticker{position:absolute;font-family:"Permanent Marker",cursive;background:var(--y);border:3px solid var(--ink);padding:6px 12px;font-size:15px;box-shadow:4px 4px 0 var(--ink)}
+.s1{top:2%;left:-2%;transform:rotate(-5deg)}
+.advis{position:absolute;right:-2%;top:-4%;background:#fff;border:4px solid var(--ink);padding:6px 10px;text-align:center;font-family:Anton,sans-serif;font-size:18px;line-height:1.1;transform:rotate(3deg);box-shadow:4px 4px 0 var(--ink)}
+.advis small{display:block;background:var(--ink);color:var(--y);font-family:"Space Mono";font-size:11px;padding:2px 4px;margin-top:4px}
+.strip{background:var(--y);border-block:3px solid var(--ink);padding:12px max(5vw,16px);font-family:Anton,sans-serif;font-size:clamp(18px,2.4vw,26px);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:center}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}
+h2{font-size:clamp(40px,6vw,64px);text-transform:uppercase}
+.seg{display:flex;gap:8px;align-items:center;border:3px solid var(--ink);background:var(--card);padding:8px;box-shadow:5px 5px 0 var(--ink);font-weight:700;font-size:13px}
+.seg button{box-shadow:none;min-width:48px;justify-content:center;font-size:18px;padding:6px 10px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--y)}
+.jcard{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:var(--ink)}
+.jtop{grid-column:1/-1;color:#fff;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 18px;font-weight:700;font-size:13px}
+.jtop span:first-child::before{content:"TYPE II";background:var(--r);font-family:Anton;font-size:16px;padding:2px 8px;margin-right:10px}
+.jtop span:last-child{color:var(--y)}
+.ing{background:var(--card);padding:6px 22px;list-style:none;margin:0}
+.ing li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:2px dashed #9a927f}
+.ing li:last-child{border:0}
+.ing strong{display:block;font-size:17px}
+.ing em{font-style:normal;font-size:13px;color:var(--mute)}
+.ing em.hot{color:var(--r);font-weight:700}
+.g{font-family:Anton,sans-serif;font-size:28px;border:3px solid var(--ink);padding:2px 12px;white-space:nowrap;background:#fff}
+.g.hi{background:var(--y)}
+.specs{color:#fff;padding:20px 22px;display:flex;flex-direction:column;gap:18px}
+.lbl{color:var(--y);font-weight:700;font-size:13px}
+.total{border:2px solid #666;padding:14px}
+.total .disp{font-size:clamp(44px,5vw,60px);color:var(--y)}
+.total small{color:var(--r);font-weight:700;font-size:13px}
+.therm{border:2px solid #666;padding:14px;font-size:14px}
+.therm .disp{font-size:34px;color:#fff}
+.note{font-size:14px;color:#ddd}
+.vessel{background:var(--y);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:18px 20px;margin-bottom:28px}
+.vessel .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
+.vessel h3{font-size:26px}
+.vessel .opts{display:flex;flex-wrap:wrap;gap:10px}
+.vessel .opts button{box-shadow:none;font-size:18px}
+.vessel .opts button[aria-pressed=true]{background:var(--ink);color:var(--y)}
+.tip{margin-top:14px;background:var(--card);border:3px solid var(--ink);padding:10px 14px;font-weight:700;font-size:14px}
+.tip b{background:var(--r);color:#fff;padding:2px 8px;margin-right:8px;font-size:12px}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.side{border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:var(--card);display:flex;flex-direction:column}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px;background:var(--ink);color:#fff;flex-wrap:wrap}
+.side.b .sh{background:var(--r)}
+.sh small{display:block;color:var(--y);font-weight:700;font-size:12px}
+.sh h3{font-size:clamp(28px,3.4vw,40px)}
+.time{background:var(--y);color:var(--ink);font-weight:700;font-size:13px;padding:4px 10px;border:2px solid var(--ink);white-space:nowrap}
+.side.b .time{background:var(--ink);color:var(--y)}
+ol.tr{list-style:none;margin:0;padding:8px 20px 12px;flex:1}
+ol.tr li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 10px;padding:12px 0}
+ol.tr .n{font-family:Anton,sans-serif;font-size:34px;color:var(--r);line-height:1}
+ol.tr h4{margin:0;font-size:16px}
+ol.tr p{margin:4px 0 0;font-size:14.5px;color:#333}
+ol.tr li.feat{background:#ffe98a;border:3px solid var(--ink);padding:12px;margin:6px 0}
+.run{background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 20px;font-weight:700;font-size:13px}
+.run .disp{color:var(--y);font-size:28px}
+footer{background:var(--ink);color:#bbb;text-align:center;border-top:6px solid var(--y)}
+footer .disp{display:inline-block;color:var(--y);border:3px solid var(--y);padding:10px 22px;font-size:clamp(22px,3.4vw,38px);transform:rotate(-1deg)}
+footer p{font-size:13px;margin:16px 0 0}
+@media(max-width:860px){.hero,.jcard,.sides{grid-template-columns:minmax(0,1fr)}.stage{max-width:380px}}
+@media(max-width:600px){.advis{font-size:14px}.g{font-size:22px}.ing{padding:4px 14px}}
+</style>
+</head>
+<body>
+<div class="ticker"><span>★ SIDE A: THE NIGHT SHIFT ★</span><span>HAND-MIXED · COLD-PAN · WARM-WATER CERTIFIED</span><span><b>EST. 8:00 PM</b></span></div>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <span class="tag">TONY'S SUPER SOURDOUGH PRESENTS</span>
+    <h1 class="title">The Yeastie<br>Boys</h1>
+    <p class="box">No sleep till Bake-lyn. 100% hand-mixed. Cold-pan baked. Warm water only. Zero hand mixers.</p>
+    <div class="btns">
+      <a class="btn dark" href="#mixtape">Get the mixtape ↓</a>
+      <button id="feed" type="button">Feed the starter</button>
+    </div>
+    <div class="meter" aria-live="polite">
+      <div class="row"><span>● STARTER ACTIVITY / RISE LEVEL</span><span class="pct" id="pct">25%</span></div>
+      <div class="bar"><i id="fill" style="width:25%"></i></div>
+      <div class="quip"><b>MIC CHECK</b><span id="quip">Sleepy. Give it a snack.</span></div>
+    </div>
+  </div>
+  <div class="stage">
+    <svg viewBox="0 0 400 400" role="img" aria-label="A vinyl record whose label is a scored sourdough loaf">
+      <defs>
+        <radialGradient id="crust" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f2b25c"/><stop offset=".7" stop-color="#c97a2b"/><stop offset="1" stop-color="#8a4a17"/></radialGradient>
+      </defs>
+      <ellipse cx="206" cy="210" rx="180" ry="180" fill="#00000030"/>
+      <g class="spin">
+        <circle cx="200" cy="200" r="180" fill="#141414"/>
+        <g fill="none" stroke="#2c2c2c" stroke-width="2">
+          <circle cx="200" cy="200" r="165"/><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="135"/><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="105"/>
+        </g>
+        <path d="M95 110 A150 150 0 0 1 200 50" stroke="#ffffff30" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M300 290 A140 140 0 0 1 230 335" stroke="#ffffff20" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="200" cy="200" r="88" fill="#e63946"/>
+        <circle cx="200" cy="200" r="80" fill="none" stroke="#ffd60a" stroke-width="2" stroke-dasharray="6 5"/>
+        <circle cx="200" cy="200" r="70" fill="url(#crust)"/>
+        <path d="M200 140 C 182 170, 182 230, 200 260 C 214 230, 214 170, 200 140Z" fill="#fff3dc"/>
+        <path d="M160 165 q-12 35 2 70 M240 165 q12 35 -2 70" stroke="#7a3f12" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="175" cy="180" r="10" fill="#ffffff22"/>
+        <circle cx="200" cy="200" r="7" fill="#141414"/>
+      </g>
+      <g fill="#ffd60a" stroke="#141414" stroke-width="4">
+        <path d="M352 52 l10 24 26 2 -20 17 7 26 -23-14 -23 14 7-26 -20-17 26-2z"/>
+      </g>
+      <g fill="#e63946" stroke="#141414" stroke-width="4">
+        <path d="M48 300 l8 19 21 2 -16 13 5 21 -18-11 -18 11 5-21 -16-13 21-2z"/>
+      </g>
+      <g stroke="#141414" stroke-width="4"><circle cx="55" cy="78" r="13" fill="#fff"/><circle cx="80" cy="58" r="8" fill="#ffd60a"/><circle cx="352" cy="330" r="13" fill="#fff"/><circle cx="372" cy="306" r="7" fill="#ffd60a"/></g>
+    </svg>
+    <span class="sticker s1">Fresh out the Dutch oven!</span>
+    <div class="advis">PARENTAL ADVISORY<br>EXPLICIT FERMENTATION<small>STRICTLY HAND-MIXED</small></div>
+  </div>
+</div></header>
+
+<div class="strip"><span>⚡ Weigh it to the gram</span><span>⚡ Warm water, 90–100°F</span><span>⚡ Cold-pan certified</span><span>⚡ Overnight rise</span></div>
+
+<section class="band" id="mixtape"><div class="wrap">
+  <div class="head">
+    <h2>The Mixtape</h2>
+    <div class="seg" role="group" aria-label="Number of loaves">LOAVES:
+      <button type="button" data-x="1" aria-pressed="true">1X</button>
+      <button type="button" data-x="2" aria-pressed="false">2X</button>
+      <button type="button" data-x="3" aria-pressed="false">3X</button>
+    </div>
+  </div>
+  <div class="jcard">
+    <div class="jtop"><span>TONY'S EXACT DIGITAL SCALE WEIGHTS</span><span>HIGH-BIAS FERMENTATION</span></div>
+    <ul class="ing" id="ing"></ul>
+    <div class="specs">
+      <div class="total"><div class="lbl">TOTAL DOUGH WEIGHT</div><div class="disp" id="tot">975g</div><small id="loafs">MAKES 1 MASSIVE LOAF</small></div>
+      <div class="therm"><div class="lbl">WATER TEMP — THE SECRET SAUCE</div><div class="disp">90–100°F</div>
+        Comfortably warm on your wrist, like a baby's bath. Never above 100°F. Warm kitchen (74°F+)? Stay near 90°F so it doesn't over-rise overnight.</div>
+      <p class="note"><span class="lbl">PRODUCER'S NOTE:</span> Always measure on a digital scale down to the gram. No cups, no guesswork, strictly science.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="margin-bottom:22px">The Tracklist</h2>
+  <div class="vessel">
+    <div class="top">
+      <h3>Select your baking vessel:</h3>
+      <div class="opts" role="group" aria-label="Baking vessel">
+        <button type="button" data-v="dutch" aria-pressed="true">Round Dutch oven</button>
+        <button type="button" data-v="loaf" aria-pressed="false">Regular loaf pan</button>
+      </div>
+    </div>
+    <div class="tip"><b>VESSEL TIP</b><span id="vtip"></span></div>
+  </div>
+  <div class="sides">
+    <div class="side">
+      <div class="sh"><div><small>SIDE A</small><h3>The Night Shift</h3></div><span class="time">~8:00 PM – 10:00 PM</span></div>
+      <ol class="tr">
+        <li><span class="n">01</span><div><h4>Hand mix only (no mixers, keep it light)</h4><p>Combine all weighed ingredients — with the water at 90–100°F — in a bowl by hand until a rough, sticky ball forms. Over-mixing makes the crumb dense.</p></div></li>
+        <li><span class="n">02</span><div><h4>30-min autolyse</h4><p>Pop an elastic bowl cover over the top and let it rest 30 minutes so the flour fully hydrates.</p></div></li>
+        <li><span class="n">03</span><div><h4>Fold-inside, vol. 1 (+30 min rest)</h4><p>Gently pull the dough edges and fold them inside itself. Back in the bowl, cover, rest 30 minutes.</p></div></li>
+        <li><span class="n">04</span><div><h4>Fold-inside, vol. 2 (+30 min rest)</h4><p>Run it back! Fold one more time, cover, and rest another 30 minutes.</p></div></li>
+        <li><span class="n">05</span><div><h4>Shape &amp; cold-pan overnight rise</h4><p>Work into a tight loaf, place directly into your <strong>cold</strong> baking vessel, cover loosely (don't squash it), and let it rise overnight.</p></div></li>
+      </ol>
+    </div>
+    <div class="side b">
+      <div class="sh"><div><small>SIDE B</small><h3>The Morning Drop</h3></div><span class="time">~7:00 AM</span></div>
+      <ol class="tr">
+        <li><span class="n">06</span><div><h4>Preheat 400°F &amp; score</h4><p>Fire up the oven to 400°F. Take a very sharp knife and cut a clean slit across the top of the risen dough.</p></div></li>
+        <li><span class="n">07</span><div><h4>Covered bake — 25 min at 400°F</h4><p id="t7"></p></div></li>
+        <li class="feat"><span class="n">08</span><div><h4 id="h8"></h4><p id="t8"></p></div></li>
+        <li><span class="n">09</span><div><h4>Encore: check it &amp; cool it</h4><p>Done at 205–210°F in the center, or when the bottom sounds hollow when tapped. Still pale? Give it 5 more. Cool at least an hour before slicing.</p></div></li>
+      </ol>
+      <div class="run"><span>TOTAL BAKE RUNTIME:</span><span class="disp" id="run"></span></div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band">
+  <span class="disp">EST. 8:00 PM · READY BY 7:00 AM · LICENSED TO RISE</span>
+  <p>Tony's Super Sourdough · The Yeastie Boys · Strictly hand-mixed in the kitchen</p>
+</footer>
+
+<script>
+{
+  const base=[
+    {n:'Sourdough starter <span style="color:#e63946">("The Yeastie Boys")</span>',d:'Active, bubbly, ready to drop the beat',g:150,hi:1},
+    {n:'Water',d:'Warm — 90–100°F, comfortably warm on your wrist',g:300,hot:1},
+    {n:'Olive oil',d:'Smooth crumb flow',g:10},
+    {n:'King Arthur bread flour',d:"Tony's go-to high-protein heavyweight",g:500},
+    {n:'Coarse sea salt',d:'Flavor &amp; gluten control',g:15}
+  ];
+  const words=['','1 MASSIVE LOAF','2 MASSIVE LOAVES','3 MASSIVE LOAVES'];
+  const ing=document.getElementById('ing'),tot=document.getElementById('tot'),loafs=document.getElementById('loafs');
+  const setX=x=>{
+    ing.innerHTML=base.map(i=>`<li><div><strong>${i.n}</strong><em class="${i.hot?'hot':''}">${i.d}</em></div><span class="g ${i.hi?'hi':''}">${i.g*x}g</span></li>`).join('');
+    tot.textContent=base.reduce((s,i)=>s+i.g,0)*x+'g';
+    loafs.textContent='MAKES '+words[x];
+    document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.x==x));
+  };
+  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setX(+b.dataset.x)));
+  setX(1);
+
+  const V={
+    dutch:{tip:'Shape into a tight round ball and drop onto a silicone bread sling inside your COLD round Dutch oven. Cover loosely overnight — zero hot-pot transfers!',
+      t7:'Put the lid on and slide the cold Dutch oven straight into the 400°F oven for 25 minutes.',
+      h8:'Uncovered finish — 28 min at 350°F',
+      t8:'Lid off, and drop the oven to 350°F (crack the door for a minute so it actually cools). Bake 28 more minutes until deep golden brown and crusty.',
+      run:'53 MIN'},
+    loaf:{tip:'Shape into a tight log and set it in your COLD greased loaf pan. Use a second loaf pan flipped on top as the lid.',
+      t7:'Invert the second loaf pan on top and slide the cold pan straight into the 400°F oven for 25 minutes.',
+      h8:'Uncovered finish — 40 min at 400°F',
+      t8:'Remove the top pan and bake 40 more minutes at 400°F until deep golden brown and crusty.',
+      run:'65 MIN @ 400°F'}
+  };
+  const setV=v=>{
+    const o=V[v];
+    document.getElementById('vtip').textContent=o.tip;
+    document.getElementById('t7').textContent=o.t7;
+    document.getElementById('h8').textContent=o.h8;
+    document.getElementById('t8').textContent=o.t8;
+    document.getElementById('run').textContent=o.run;
+    document.querySelectorAll('.opts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  };
+  document.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>setV(b.dataset.v)));
+  setV('dutch');
+
+  const quips=[[25,'Sleepy. Give it a snack.'],[50,'Bubbles on the mic. Getting there.'],[75,'Doubled up and bouncing.'],[100,'Peak! Ready to drop the beat.']];
+  let lvl=0;
+  document.getElementById('feed').addEventListener('click',()=>{
+    lvl=(lvl+1)%quips.length;
+    const [p,q]=quips[lvl];
+    document.getElementById('fill').style.width=p+'%';
+    document.getElementById('pct').textContent=p+'%';
+    document.getElementById('quip').textContent=q;
+  });
+}
+</script>
+</body>
+</html>
